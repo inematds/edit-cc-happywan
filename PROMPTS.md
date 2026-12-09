@@ -14,3 +14,9 @@
 - **Troca de fundo** — descreva a mudança e liste o que permanece, como contorno, sombra e foco da luminária.
 - **Continuação** — forneça o clipe final ou o último quadro conforme o modo. Especifique a direção de câmera e como a tomada precisa terminar.
 - **Gráfico e sobreposição** — escreva o que entra, por quanto tempo e qual detalhe não pode ficar coberto. Use a bancada para pré-visualizar texto ou seu editor para animar gráficos mais complexos.
+
+## Desenhe um plano-sequência
+
+> Com a luminária de referência, proponha um plano contínuo de 15 s, sem cortes de câmera. Entre 0 e 5 s, a câmera desliza pela mesa até revelar a base. Entre 5 e 10 s, sobe pela haste até a cúpula. Entre 10 e 15 s, a luz acende e a câmera para com espaço livre para o título. A luminária mantém a cor e a geometria. Aprove primeiro um teste curto da passagem entre haste e cúpula.
+
+Guarde o quadro inicial, o quadro final e a descrição da luz num cartão de estilo. Use o mesmo cartão nas cenas que precisam parecer parte da mesma gravação.

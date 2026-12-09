@@ -4,7 +4,7 @@ from math import pi, sin
 from pathlib import Path
 import subprocess
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 WIDTH, HEIGHT, FPS = 960, 540, 30
 OUTPUT = Path(__file__).resolve().parents[1] / "exemplos" / "luminaria.mp4"
@@ -35,7 +35,6 @@ def frame(t):
         light = ImageDraw.Draw(glow)
         light.polygon([(head - 17, shade_y), (head + 24, shade_y), (head + 158, 424), (head - 108, 424)], fill=(33, 20, 7))
         light.ellipse((head - 140, 373, head + 170, 448), fill=(59, 31, 5))
-        from PIL import ImageChops, ImageFilter
         softened = glow.filter(ImageFilter.GaussianBlur(28))
         image = ImageChops.add(image, Image.blend(Image.new("RGB", image.size), softened, lit))
         draw = ImageDraw.Draw(image)
@@ -65,6 +64,10 @@ def main():
         encoder.stdin.close()
         if encoder.wait():
             raise SystemExit("Falha ao gerar luminaria.mp4")
+    subprocess.run([
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(OUTPUT),
+        "-c:v", "libvpx-vp9", "-crf", "31", "-b:v", "0", "-threads", "2", str(OUTPUT.with_suffix(".webm")),
+    ], check=True)
 
 if __name__ == "__main__":
     main()

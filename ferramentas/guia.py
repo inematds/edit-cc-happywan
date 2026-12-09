@@ -41,6 +41,7 @@ def render(locale, content):
     steps = "".join(f"<li><h3>{escape(title)}</h3><p>{escape(body)}</p></li>" for title, body in content["passos"])
     links = "".join(choices)
     note = f"<p>{labels['bancada_idioma']}</p>" if labels["bancada_idioma"] else ""
+    playbook = "PLAYBOOK.md" if locale == "pt" else f"PLAYBOOK.{locale}.md"
     lang = "pt-BR" if locale == "pt" else locale
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -78,7 +79,7 @@ def render(locale, content):
 <blockquote>{labels['prompt']}</blockquote><button class="btn" type="button" id="copiar">{labels['copiar']}</button><span id="status" role="status" data-ok="{labels['copiado']}" data-error="{labels['copiar_erro']}"></span>
 </section>
 </main>
-<footer><div class="wrap links"><a href="https://inema.club">INEMA.CLUB</a><a href="{REPO}">GitHub</a><a href="{REPO}/blob/main/PLAYBOOK.md">{labels['playbook']}</a></div></footer>
+<footer><div class="wrap links"><a href="https://inema.club">INEMA.CLUB</a><a href="{REPO}">GitHub</a><a href="{REPO}/blob/main/{playbook}">{labels['playbook']}</a></div></footer>
 <script>{SCRIPT}</script>
 </body></html>
 """

@@ -10,7 +10,7 @@ Un kit de edición de video con Claude Code y HappyWan. En un espacio de trabajo
 
 - [Abrir la guía](https://inematds.github.io/edit-cc-happywan/guia/es/)
 - [Probar el espacio de trabajo](https://inematds.github.io/edit-cc-happywan/bancada/) (interfaz en portugués)
-- [Manual de implementación](PLAYBOOK.md) y [prompts](PROMPTS.md)
+- [Manual de implementación](PLAYBOOK.es.md) y [prompts](PROMPTS.md)
 
 ## Ruta de aprendizaje
 
