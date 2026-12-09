@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code + HappyWan · INEMA</title>
+<meta name="description" content="Compare o bruto e a edição na mesma tela. Aprove os cortes antes de preparar uma cena nova com HappyWan.">
+<meta property="og:image" content="https://inematds.github.io/edit-cc-happywan/guia/assets/banner.jpg">
+<link rel="canonical" href="https://inematds.github.io/edit-cc-happywan/guia/">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/edit-cc-happywan/guia/"><link rel="alternate" hreflang="en" href="https://inematds.github.io/edit-cc-happywan/guia/en/"><link rel="alternate" hreflang="es" href="https://inematds.github.io/edit-cc-happywan/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;760&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0c10;--surface:#16161e;--line:#373741;--text:#f3f2f5;--muted:#c4c2cd;--amber:#e2a23b;--link:#f2bb61;--sky:#7dd3fc;--pro:#cbd5e1}
+body.light{color-scheme:light;--bg:#fcfaf6;--surface:#fff;--line:#ded8d0;--text:#211e1c;--muted:#564f4a;--link:#854d0e;--sky:#075985;--pro:#78350f}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--text);margin:0;font:1.06rem/1.62 Inter,system-ui,sans-serif}
+a{color:var(--link);text-underline-offset:4px}button{font:inherit;cursor:pointer}h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1;letter-spacing:-.035em;margin:0}p{margin:.65em 0;color:var(--muted)}img{display:block;width:100%;height:auto;border-radius:16px}
+.wrap{width:min(1120px,92vw);margin:auto}header{border-bottom:1px solid var(--line)}nav{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;min-height:62px;font-size:.87rem}nav a{text-decoration:none}nav .brand{color:var(--sky);font-weight:760}nav .pro{color:var(--pro)}.langs{display:flex;gap:.35rem;margin-left:auto}.langs a{padding:.22rem .37rem;color:var(--muted)}.langs a[aria-current]{border:1px solid var(--line);border-radius:4px;color:var(--text)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:4px}#tema{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:.12rem .4rem}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,58px);align-items:center;padding:58px 0 48px}.hero span{color:var(--link);font-size:.86rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}.hero h1{font-size:clamp(2.4rem,5vw,4.45rem);margin:.3em 0 .14em}.hero img{border:1px solid var(--line)}.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--amber);color:#16110a;border:1px solid var(--amber);font-weight:760;border-radius:8px;padding:.55em .9em;text-decoration:none}.hero .btn{margin-top:.5em}
+section{padding:40px 0;border-top:1px solid var(--line)} h2{font-size:clamp(1.6rem,4vw,2.4rem)}.narrow{max-width:75ch}.grade{margin-top:25px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;padding:0;list-style:none}.steps li{padding:20px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}h3{font-size:1.15rem}.demo{display:grid;grid-template-columns:48% 1fr;align-items:center;gap:28px}video{display:block;width:100%;border-radius:12px;background:#060608;aspect-ratio:16/9}.metrics{padding:0;list-style:none;display:flex;gap:8px;flex-wrap:wrap}.metrics li{border:1px solid var(--line);padding:.15em .6em;border-radius:6px}blockquote{margin:16px 0;padding:16px 20px;border-left:4px solid var(--amber);background:var(--surface);max-width:76ch}footer{border-top:1px solid var(--line);padding:24px 0 38px}.links{display:flex;gap:1rem;flex-wrap:wrap}#status{margin-left:.6rem}
+@media(max-width:760px){.hero,.demo,.steps{grid-template-columns:1fr}.hero{padding:34px 0 28px}.hero img{max-width:560px}.jump{display:none}.langs{margin-left:0}section{padding:30px 0}}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+<a href="#topo">HappyWan</a><span>·</span><a class="brand" href="https://inema.club">INEMA.CLUB</a><a class="pro" href="https://inema.pro">PRO</a>
+<a class="jump" href="#demo">Demonstração</a><a class="jump" href="#comecar">Como começar</a>
+<div class="langs"><a href="./" hreflang="pt" aria-current="page">PT</a><a href="./en/" hreflang="en">EN</a><a href="./es/" hreflang="es">ES</a></div><button type="button" id="tema" aria-label="Alternar tema" aria-pressed="false">◐</button><a href="https://github.com/inematds/edit-cc-happywan">GitHub</a>
+</nav></header>
+<main class="wrap" id="topo">
+<div class="hero">
+<div><span>Claude Code + HappyWan</span><h1>Mude o ritmo sem cortar a melhor parte.</h1><p>Compare o bruto e a edição na mesma tela. Aprove os cortes antes de preparar uma cena nova com HappyWan.</p><a class="btn" href="../bancada/">Testar a edição</a></div>
+<img src="assets/banner.jpg" alt="Lente e linha do tempo com três tomadas de uma luminária azul" width="1400" height="788" fetchpriority="high">
+</div>
+<section id="resumo"><h2>O que é</h2><p class="narrow">Um kit de edição de vídeo com Claude Code e HappyWan. Você pode aprovar cortes, ver gráficos sobre o vídeo e comparar a edição com o original numa bancada que roda no navegador. O kit inclui instruções para pedir ao Claude Code um plano de edição e preparar cenas opcionais para o HappyWan.</p>
+<img class="grade" src="assets/banner-grade.jpg" alt="Etapas da edição em uma linha do tempo" loading="lazy" width="1400" height="560">
+</section>
+<section><h2>Do bruto à prévia</h2><ol class="steps"><li><h3>Planeje os cortes</h3><p>Peça ao Claude Code sugestões de corte com início, fim e o motivo de cada mudança.</p></li><li><h3>Veja o que muda</h3><p>Alterne entre o original e a edição. Mantenha o momento que demonstra a ideia principal.</p></li><li><h3>Crie a cena que falta</h3><p>Use HappyWan para planejar outro ângulo, trocar o fundo ou continuar uma tomada. Confira a continuidade antes de usar.</p></li></ol></section>
+<section id="demo" class="demo">
+<video controls playsinline preload="none" poster="assets/luminaria.jpg" aria-label="Demonstração"><source src="../exemplos/luminaria.webm" type="video/webm"><source src="../exemplos/luminaria.mp4" type="video/mp4"></video>
+<div><h2>A cena em que a luz acende fica.</h2><p>Na bancada, a demonstração começa com 12 segundos. Dois cortes aprovados levam a prévia a 8 segundos. Se você aceitar a terceira sugestão, perde o momento em que a luz acende. Teste as duas decisões.</p><ul class="metrics"><li>12 s no original</li><li>8 s com cortes aprovados</li></ul><a href="../bancada/">Testar a edição</a></div>
+</section>
+<section id="comecar"><h2>Seu primeiro plano</h2><p class="narrow">Pegue uma gravação curta ou comece com o vídeo da luminária. Copie o pedido e entregue à sua IA a duração e a descrição da gravação.</p>
+<blockquote>Proponha cortes com início, fim e motivo para encurtar meu vídeo. Separe pausas de ideias importantes. Sugira textos só onde ajudam a entender a imagem. Marque os cortes como pendentes para eu decidir na bancada.</blockquote><button class="btn" type="button" id="copiar">Copiar pedido</button><span id="status" role="status" data-ok="Pedido copiado." data-error="Selecione o pedido e copie o texto."></span>
+</section>
+</main>
+<footer><div class="wrap links"><a href="https://inema.club">INEMA.CLUB</a><a href="https://github.com/inematds/edit-cc-happywan">GitHub</a><a href="https://github.com/inematds/edit-cc-happywan/blob/main/PLAYBOOK.md">Manual de implementação</a></div></footer>
+<script>
+const theme=document.querySelector('#tema');
+const toggle=on=>{document.body.classList.toggle('light',on);theme.setAttribute('aria-pressed',String(on));};
+try{toggle(localStorage.getItem('edit-cc-tema')==='light')}catch{}
+theme.addEventListener('click',()=>{const on=!document.body.classList.contains('light');toggle(on);try{localStorage.setItem('edit-cc-tema',on?'light':'dark')}catch{}});
+document.querySelector('#copiar').addEventListener('click',async()=>{const text=document.querySelector('blockquote');const status=document.querySelector('#status');try{await navigator.clipboard.writeText(text.textContent);status.textContent=status.dataset.ok}catch{const range=document.createRange();range.selectNodeContents(text);window.getSelection().removeAllRanges();window.getSelection().addRange(range);status.textContent=status.dataset.error}});
+</script>
+</body></html>

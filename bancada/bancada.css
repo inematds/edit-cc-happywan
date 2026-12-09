@@ -1,0 +1,21 @@
+:root { color-scheme: dark; font-family: system-ui,sans-serif; background:#0c0c10; color:#f4f4f6; accent-color:#e2a23b }
+body { margin:0 }
+main { width:min(1120px, 92vw); margin:0 auto; padding:32px 0 64px }
+nav,.bar,.actions { display:flex; gap:16px; flex-wrap:wrap }
+nav a { color:#7dd3fc; text-underline-offset:4px }
+h1 { font-size:clamp(2.15rem,6vw,4.2rem); line-height:1.05; letter-spacing:-.05em; margin:34px 0 10px }
+h2 { margin:0 0 16px }
+p { color:#c2c2ca }
+.grid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:24px; margin-top:28px }
+.grid section { min-width:0; border:1px solid #363640; border-radius:16px; background:#181820; padding:16px; }
+.player { position:relative; background:#050507; border-radius:10px; overflow:hidden }
+video { width:100%; display:block; aspect-ratio:16/9; }
+#grafico { position:absolute; top:10%; left:6%; max-width:86%; box-sizing:border-box; border-left:4px solid #e2a23b; padding:.6em .8em; color:white; background:#181820; box-shadow:0 8px 30px #0007; font-size:clamp(.8rem,2vw,1.35rem); font-weight:750; pointer-events:none }
+.bar { justify-content:space-between; padding-top:16px }
+#cortes label { display:flex; gap:8px; margin:14px 0; line-height:1.45 }
+.files { display:grid; gap:12px; margin:24px 0 20px }
+.files label { display:grid; gap:6px; min-width:0 }
+input[type=file] { width:100% }
+button { border:1px solid #8c6b38; background:#272019; color:#ffdd9f; font:inherit; border-radius:8px; padding:.55em .8em; cursor:pointer }
+:focus-visible { outline:2px solid #7dd3fc; outline-offset:4px }
+@media(max-width:760px) { .grid { grid-template-columns:1fr; gap:16px } }

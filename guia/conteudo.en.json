@@ -1,0 +1,48 @@
+{
+  "titulo": "Claude Code + HappyWan",
+  "manchete": "Change the pace without cutting the best part.",
+  "subtitulo": "Compare the raw footage and the edit on the same screen. Approve the cuts before preparing a new scene with HappyWan.",
+  "resumo": "A video editing kit with Claude Code and HappyWan. In a browser-based workbench, you can approve cuts, view graphic overlays, and compare the edit with the original. The kit includes instructions for asking Claude Code for an editing plan and preparing optional scenes for HappyWan.",
+  "resumo_label": "What it is",
+  "nav_demo": "Demo",
+  "nav_start": "Getting started",
+  "abrir": "Try the edit",
+  "roteiro_label": "From raw footage to preview",
+  "passos": [
+    [
+      "Plan the cuts",
+      "Ask Claude Code to suggest cuts with a start time, an end time, and a reason for each change."
+    ],
+    [
+      "See what changes",
+      "Switch between the original and the edit. Keep the moment that demonstrates the main idea."
+    ],
+    [
+      "Create the missing scene",
+      "Use HappyWan to plan another angle, replace the background, or extend a shot. Check continuity before using the result."
+    ]
+  ],
+  "exemplo": "The moment the light turns on stays in.",
+  "exemplo_texto": "In the workbench, the demo starts at 12 seconds. Two approved cuts bring the preview down to 8 seconds. If you accept the third suggestion, you lose the moment the light turns on. Try it both ways.",
+  "exemplo_lado1": "12 s in the original",
+  "exemplo_lado2": "8 s with approved cuts",
+  "comecar_label": "Your first plan",
+  "comecar_texto": "Pick a short recording or start with the lamp video. Copy the prompt and give your AI the recording’s duration and description.",
+  "prompt": "Suggest cuts with a start time, an end time, and a reason for each one to shorten my video. Distinguish pauses from important ideas. Suggest on-screen text only where it helps viewers understand what they see. Mark the cuts as pending so I can decide in the workbench.",
+  "copiar": "Copy prompt",
+  "copiado": "Prompt copied.",
+  "copiar_erro": "Select the prompt and copy the text.",
+  "tema": "Toggle theme",
+  "playbook": "Implementation playbook",
+  "bancada_idioma": "The workbench interface is in Portuguese.",
+  "alt_banner": "Lens and timeline with three shots of a blue lamp",
+  "alt_grade": "Editing steps on a timeline",
+  "grade": [
+    "Record",
+    "Plan",
+    "Compare",
+    "Keep",
+    "Add",
+    "Review"
+  ]
+}

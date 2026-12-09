@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0c10">
+<title>Bancada de edição · edit-cc-happywan</title>
+<link rel="stylesheet" href="bancada.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Navegação"><a href="../guia/">Guia do projeto</a><a href="https://inema.club">INEMA.CLUB</a></nav>
+  <h1>Bancada de edição</h1>
+  <p>Decida quais cortes entram. Compare as duas versões na mesma tela.</p>
+  <div class="grid">
+    <section aria-label="Prévia">
+      <div class="player"><video controls playsinline preload="auto" data-demo="../exemplos/luminaria.webm" aria-label="Vídeo de origem"></video><span id="grafico" hidden></span></div>
+      <div class="bar"><label><input type="checkbox" id="editado"> Prévia editada</label><output id="contador">0.0 s</output></div>
+      <p id="estado" role="status"></p>
+    </section>
+    <section aria-labelledby="h-cortes">
+      <h2 id="h-cortes">Cortes propostos</h2>
+      <div id="cortes"></div>
+      <div class="files">
+        <label>Abrir outro vídeo<input type="file" accept="video/*" id="video"></label>
+        <label>Importar plano JSON<input type="file" accept=".json,application/json" id="plano"></label>
+      </div>
+      <div class="actions"><button id="exportar">Baixar plano</button><button id="repor">Voltar ao exemplo</button></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

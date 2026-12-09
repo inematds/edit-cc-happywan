@@ -1,0 +1,32 @@
+{
+  "titulo": "Claude Code + HappyWan",
+  "manchete": "Mude o ritmo sem cortar a melhor parte.",
+  "subtitulo": "Compare o bruto e a edição na mesma tela. Aprove os cortes antes de preparar uma cena nova com HappyWan.",
+  "resumo": "Um kit de edição de vídeo com Claude Code e HappyWan. Você pode aprovar cortes, ver gráficos sobre o vídeo e comparar a edição com o original numa bancada que roda no navegador. O kit inclui instruções para pedir ao Claude Code um plano de edição e preparar cenas opcionais para o HappyWan.",
+  "resumo_label": "O que é",
+  "nav_demo": "Demonstração",
+  "nav_start": "Como começar",
+  "abrir": "Testar a edição",
+  "roteiro_label": "Do bruto à prévia",
+  "passos": [
+    ["Planeje os cortes", "Peça ao Claude Code sugestões de corte com início, fim e o motivo de cada mudança."],
+    ["Veja o que muda", "Alterne entre o original e a edição. Mantenha o momento que demonstra a ideia principal."],
+    ["Crie a cena que falta", "Use HappyWan para planejar outro ângulo, trocar o fundo ou continuar uma tomada. Confira a continuidade antes de usar."]
+  ],
+  "exemplo": "A cena em que a luz acende fica.",
+  "exemplo_texto": "Na bancada, a demonstração começa com 12 segundos. Dois cortes aprovados levam a prévia a 8 segundos. Se você aceitar a terceira sugestão, perde o momento em que a luz acende. Teste as duas decisões.",
+  "exemplo_lado1": "12 s no original",
+  "exemplo_lado2": "8 s com cortes aprovados",
+  "comecar_label": "Seu primeiro plano",
+  "comecar_texto": "Pegue uma gravação curta ou comece com o vídeo da luminária. Copie o pedido e entregue à sua IA a duração e a descrição da gravação.",
+  "prompt": "Proponha cortes com início, fim e motivo para encurtar meu vídeo. Separe pausas de ideias importantes. Sugira textos só onde ajudam a entender a imagem. Marque os cortes como pendentes para eu decidir na bancada.",
+  "copiar": "Copiar pedido",
+  "copiado": "Pedido copiado.",
+  "copiar_erro": "Selecione o pedido e copie o texto.",
+  "tema": "Alternar tema",
+  "playbook": "Manual de implementação",
+  "bancada_idioma": "",
+  "alt_banner": "Lente e linha do tempo com três tomadas de uma luminária azul",
+  "alt_grade": "Etapas da edição em uma linha do tempo",
+  "grade": ["Grave", "Planeje", "Compare", "Preserve", "Complemente", "Revise"]
+}

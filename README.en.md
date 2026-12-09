@@ -1,0 +1,52 @@
+# Claude Code + HappyWan
+
+[![Claude Code + HappyWan](guia/assets/banner-en.jpg)](https://inematds.github.io/edit-cc-happywan/guia/en/)
+
+**[Português](README.md) · [English](README.en.md) · [Español](README.es.md)**
+
+## What it is
+
+A video editing kit with Claude Code and HappyWan. In a browser-based workbench, you can approve cuts, view graphic overlays, and compare the edit with the original. The kit includes instructions for asking Claude Code for an editing plan and preparing optional scenes for HappyWan.
+
+- [Open the guide](https://inematds.github.io/edit-cc-happywan/guia/en/)
+- [Try the workbench](https://inematds.github.io/edit-cc-happywan/bancada/) (interface in Portuguese)
+- [Implementation playbook](PLAYBOOK.md) and [prompts](PROMPTS.md)
+
+## Learning path
+
+1. Compare the original video with the edited preview.
+2. Notice how each decision changes the duration and pace. Keep the main action.
+3. Import a plan for your own video. Check each change.
+4. Decide where a graphic overlay is enough and where it’s worth creating or extending a shot in HappyWan.
+
+## Technical setup
+
+Clone this repository and start a static server with Python 3 from the repository root.
+
+```sh
+git clone https://github.com/inematds/edit-cc-happywan.git
+cd edit-cc-happywan
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:8000/bancada/`. The sample video is 12 seconds long. The two approved cuts bring it down to 8 seconds and keep the moment the light turns on. To use your own footage, open the video first and import the plan once the duration appears. Files selected in the workbench stay in your browser. The download button saves the JSON plan for use in your local editor.
+
+## The process from start to finish
+
+1. **🧠 You** open `/bancada/`, turn on the edited preview, and compare the 12- and 8-second versions of the same footage.
+2. **🧠 You** adapt the [cut prompt](PROMPTS.md) for Claude Code and provide a timestamped transcript or describe what happens in the video.
+3. **⚙️ The workbench** validates `exemplos/plano.json` or your imported plan, applies only the approved cuts, and displays each graphic at its timestamp in the source footage.
+4. **🧠 You** confirm the cuts and download the plan. You can use the source video’s timestamps in seconds in your editor.
+5. **🧠 You**, if you need a new shot, use the [scene prompt](PROMPTS.md) and check continuity in the lighting, object, movement, and audio before adding the shot.
+
+## Example limitations
+
+The workbench previews cuts and graphic overlays and exports the JSON plan. You assemble the final video in your editor. The lamp is a local animation created for this kit. HappyWan is optional, and its workflows are described in the prompts.
+
+## Self-learning
+
+Compare an edit with the original before automating the generation of new scenes. A single cut can shorten a video and remove the only shot that delivers on its promise.
+
+## Lessons
+
+Record each decision alongside its original time range so you can review the edit and trace each change back to the raw footage.
