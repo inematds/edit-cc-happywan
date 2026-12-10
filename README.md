@@ -6,7 +6,13 @@
 
 ## O que é
 
-Um kit de edição de vídeo com Claude Code e HappyWan. Você pode aprovar cortes, ver gráficos sobre o vídeo e comparar a edição com o original numa bancada que roda no navegador. O kit inclui instruções para pedir ao Claude Code um plano de edição e preparar cenas opcionais para o HappyWan.
+**Você quer encurtar o seu vídeo sem perder o momento que prova o que você mostra.** Este kit gratuito traz três coisas:
+
+- **a bancada**: abre o vídeo no navegador, liga e desliga cada corte e mostra o original e a edição na mesma tela, com a duração;
+- **o pedido para o Claude Code**: a IA propõe cortes com início, fim e motivo, todos esperando a sua aprovação;
+- **as instruções de cena para o HappyWan** (opcional): para criar a tomada que faltou, como outro ângulo, outro fundo ou a continuação de uma cena.
+
+A bancada mostra a prévia e guarda as suas decisões. A montagem final continua no seu editor de vídeo.
 
 - [Abrir o guia](https://inematds.github.io/edit-cc-happywan/guia/)
 - [Testar a bancada](https://inematds.github.io/edit-cc-happywan/bancada/) (interface em português)

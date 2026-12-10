@@ -6,7 +6,13 @@
 
 ## What it is
 
-A video editing kit with Claude Code and HappyWan. In a browser-based workbench, you can approve cuts, view graphic overlays, and compare the edit with the original. The kit includes instructions for asking Claude Code for an editing plan and preparing optional scenes for HappyWan.
+**You want to shorten your video without losing the moment that proves what you are showing.** This free kit has three parts:
+
+- **the workbench**: opens the video in your browser, turns each cut on and off, and shows the original and the edit on the same screen, with the running time;
+- **the request for Claude Code**: the AI proposes cuts with start, end, and reason, all waiting for your approval;
+- **the scene instructions for HappyWan** (optional): to create the shot you missed, such as another angle, another background, or the continuation of a scene.
+
+The workbench shows the preview and keeps your decisions. The final edit still happens in your video editor.
 
 - [Open the guide](https://inematds.github.io/edit-cc-happywan/guia/en/)
 - [Try the workbench](https://inematds.github.io/edit-cc-happywan/bancada/) (interface in Portuguese)

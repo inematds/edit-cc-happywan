@@ -6,10 +6,16 @@
 
 ## Qué es
 
-Un kit de edición de video con Claude Code y HappyWan. En un espacio de trabajo que funciona en el navegador, puedes aprobar cortes, ver gráficos superpuestos y comparar la edición con el original. El kit incluye instrucciones para pedirle a Claude Code un plan de edición y preparar escenas opcionales para HappyWan.
+**Quieres acortar tu video sin perder el momento que demuestra lo que muestras.** Este kit gratuito trae tres cosas:
+
+- **la mesa de edición**: abre el video en el navegador, activa y desactiva cada corte y muestra el original y la edición en la misma pantalla, con la duración;
+- **el pedido para Claude Code**: la IA propone cortes con inicio, fin y motivo, todos esperando tu aprobación;
+- **las instrucciones de escena para HappyWan** (opcional): para crear la toma que faltó, como otro ángulo, otro fondo o la continuación de una escena.
+
+La mesa de edición muestra la vista previa y guarda tus decisiones. El montaje final sigue en tu editor de video.
 
 - [Abrir la guía](https://inematds.github.io/edit-cc-happywan/guia/es/)
-- [Probar el espacio de trabajo](https://inematds.github.io/edit-cc-happywan/bancada/) (interfaz en portugués)
+- [Probar la mesa de edición](https://inematds.github.io/edit-cc-happywan/bancada/) (interfaz en portugués)
 - [Manual de implementación](PLAYBOOK.es.md) y [prompts](PROMPTS.md)
 
 ## Ruta de aprendizaje
@@ -29,19 +35,19 @@ cd edit-cc-happywan
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Abre `http://127.0.0.1:8000/bancada/`. El archivo de ejemplo dura 12 segundos. Los dos cortes aprobados lo dejan en 8 segundos y conservan el momento en que se enciende la luz. Para usar tu propio material, abre primero el video e importa el plan cuando aparezca la duración. Los archivos que selecciones en el espacio de trabajo se quedan en el navegador. El botón de descarga guarda el plan JSON para usarlo en tu editor local.
+Abre `http://127.0.0.1:8000/bancada/`. El archivo de ejemplo dura 12 segundos. Los dos cortes aprobados lo dejan en 8 segundos y conservan el momento en que se enciende la luz. Para usar tu propio material, abre primero el video e importa el plan cuando aparezca la duración. Los archivos que selecciones en la mesa de edición se quedan en el navegador. El botón de descarga guarda el plan JSON para usarlo en tu editor local.
 
 ## El proceso de principio a fin
 
 1. **🧠 Tú** abres `/bancada/`, activas la vista previa editada y comparas las versiones de 12 y 8 segundos del mismo material.
 2. **🧠 Tú** adaptas el [prompt de cortes](PROMPTS.md) para Claude Code y le das una transcripción con marcas de tiempo o le describes lo que ocurre en el video.
-3. **⚙️ El espacio de trabajo** valida `exemplos/plano.json` o el plan que importaste, aplica solo los cortes aprobados y muestra cada gráfico en el momento que le corresponde en el video original.
+3. **⚙️ La mesa de edición** valida `exemplos/plano.json` o el plan que importaste, aplica solo los cortes aprobados y muestra cada gráfico en el momento que le corresponde en el video original.
 4. **🧠 Tú** confirmas los cortes y descargas el plan. Puedes llevar a tu editor las marcas de tiempo en segundos del video original.
 5. **🧠 Tú**, si necesitas un plano nuevo, usas el [prompt de escena](PROMPTS.md) y compruebas la continuidad de la luz, el objeto, el movimiento y el audio antes de incorporarlo.
 
 ## Límites del ejemplo
 
-El espacio de trabajo permite previsualizar cortes y gráficos superpuestos y exportar el plan JSON. El montaje final se hace en tu editor. La lámpara es una animación local creada para este kit. El uso de HappyWan es opcional y sus flujos de trabajo se describen en los prompts.
+La mesa de edición permite previsualizar cortes y gráficos superpuestos y exportar el plan JSON. El montaje final se hace en tu editor. La lámpara es una animación local creada para este kit. El uso de HappyWan es opcional y sus flujos de trabajo se describen en los prompts.
 
 ## Autoaprendizaje
 

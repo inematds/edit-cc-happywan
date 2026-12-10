@@ -1,55 +1,618 @@
-<!doctype html>
+<!DOCTYPE html>
+<!--
+  Guía (ES) del kit "Claude Code + HappyWan" (edit-cc-happywan). Versiones: en/ y es/.
+  Formato de guía v2 (modelo: inematds/confere-link/guia/). Fuentes: README, PLAYBOOK.es.md, PROMPTS.md, bancada/ y ejemplos/plano.json del kit.
+-->
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude Code + HappyWan · INEMA</title>
-<meta name="description" content="Compara el material en bruto con la edición en la misma pantalla. Aprueba los cortes antes de preparar una escena nueva con HappyWan.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code + HappyWan — Acorta tu video sin cortar la mejor parte</title>
+<meta name="description" content="Kit gratis de INEMA. Claude Code sugiere cortes para tu video y explica el motivo de cada uno. Tú los apruebas uno por uno en una mesa de edición en el navegador, donde comparas el original con la versión editada. Crear escenas nuevas con HappyWan es opcional.">
+<meta property="og:title" content="Claude Code + HappyWan — acorta tu video sin cortar la mejor parte">
+<meta property="og:description" content="Tú apruebas cada corte después de ver el original y la versión editada en la misma pantalla. Kit gratis en inema.club, directo en internet.">
 <meta property="og:image" content="https://inematds.github.io/edit-cc-happywan/guia/assets/banner-es.jpg">
 <link rel="canonical" href="https://inematds.github.io/edit-cc-happywan/guia/es/">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/edit-cc-happywan/guia/"><link rel="alternate" hreflang="en" href="https://inematds.github.io/edit-cc-happywan/guia/en/"><link rel="alternate" hreflang="es" href="https://inematds.github.io/edit-cc-happywan/guia/es/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;760&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/edit-cc-happywan/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/edit-cc-happywan/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/edit-cc-happywan/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0c0c10;--surface:#16161e;--line:#373741;--text:#f3f2f5;--muted:#c4c2cd;--amber:#e2a23b;--link:#f2bb61;--sky:#7dd3fc;--pro:#cbd5e1}
-body.light{color-scheme:light;--bg:#fcfaf6;--surface:#fff;--line:#ded8d0;--text:#211e1c;--muted:#564f4a;--link:#854d0e;--sky:#075985;--pro:#78350f}
-*{box-sizing:border-box}body{background:var(--bg);color:var(--text);margin:0;font:1.06rem/1.62 Inter,system-ui,sans-serif}
-a{color:var(--link);text-underline-offset:4px}button{font:inherit;cursor:pointer}h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1;letter-spacing:-.035em;margin:0}p{margin:.65em 0;color:var(--muted)}img{display:block;width:100%;height:auto;border-radius:16px}
-.wrap{width:min(1120px,92vw);margin:auto}header{border-bottom:1px solid var(--line)}nav{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;min-height:62px;font-size:.87rem}nav a{text-decoration:none}nav .brand{color:var(--sky);font-weight:760}nav .pro{color:var(--pro)}.langs{display:flex;gap:.35rem;margin-left:auto}.langs a{padding:.22rem .37rem;color:var(--muted)}.langs a[aria-current]{border:1px solid var(--line);border-radius:4px;color:var(--text)}
-:focus-visible{outline:2px solid var(--sky);outline-offset:4px}#tema{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:.12rem .4rem}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,58px);align-items:center;padding:58px 0 48px}.hero span{color:var(--link);font-size:.86rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}.hero h1{font-size:clamp(2.4rem,5vw,4.45rem);margin:.3em 0 .14em}.hero img{border:1px solid var(--line)}.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--amber);color:#16110a;border:1px solid var(--amber);font-weight:760;border-radius:8px;padding:.55em .9em;text-decoration:none}.hero .btn{margin-top:.5em}
-section{padding:40px 0;border-top:1px solid var(--line)} h2{font-size:clamp(1.6rem,4vw,2.4rem)}.narrow{max-width:75ch}.grade{margin-top:25px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;padding:0;list-style:none}.steps li{padding:20px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}h3{font-size:1.15rem}.demo{display:grid;grid-template-columns:48% 1fr;align-items:center;gap:28px}video{display:block;width:100%;border-radius:12px;background:#060608;aspect-ratio:16/9}.metrics{padding:0;list-style:none;display:flex;gap:8px;flex-wrap:wrap}.metrics li{border:1px solid var(--line);padding:.15em .6em;border-radius:6px}blockquote{margin:16px 0;padding:16px 20px;border-left:4px solid var(--amber);background:var(--surface);max-width:76ch}footer{border-top:1px solid var(--line);padding:24px 0 38px}.links{display:flex;gap:1rem;flex-wrap:wrap}#status{margin-left:.6rem}
-@media(max-width:760px){.hero,.demo,.steps{grid-template-columns:1fr}.hero{padding:34px 0 28px}.hero img{max-width:560px}.jump{display:none}.langs{margin-left:0}section{padding:30px 0}}
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* sections */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* example and scenes: demo on the left */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .demo{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .demo video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#000}
+  .demo .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:12px 0 6px}
+  .linha{position:relative;height:34px;border-radius:8px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+  .linha span{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font:600 .7rem Sora,sans-serif;white-space:nowrap}
+  .linha .fica{background:rgba(124,224,198,.16);color:var(--ok)}
+  .linha .sai{background:var(--badbg);color:var(--bad);border-left:1px dashed var(--bad);border-right:1px dashed var(--bad)}
+  .linha .recusa{background:transparent;color:var(--amb-t);border-left:2px dashed var(--amb);border-right:2px dashed var(--amb)}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questions */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeo */
+  .aguarda{margin-top:26px;max-width:860px;aspect-ratio:16/9;border-radius:16px;border:1px dashed var(--dash);background:var(--bg2);display:grid;place-items:center;text-align:center;padding:24px}
+  .aguarda p{max-width:30em;color:var(--mut)}
+  .aguarda b{display:block;font:800 1.2rem Sora,sans-serif;color:var(--txt);margin-bottom:8px}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .linha span{font-size:.62rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
 </style>
 </head>
 <body>
-<header><nav class="wrap">
-<a href="#topo">HappyWan</a><span>·</span><a class="brand" href="https://inema.club">INEMA.CLUB</a><a class="pro" href="https://inema.pro">PRO</a>
-<a class="jump" href="#demo">Demostración</a><a class="jump" href="#comecar">Cómo empezar</a>
-<div class="langs"><a href="../" hreflang="pt">PT</a><a href="../en/" hreflang="en">EN</a><a href="../es/" hreflang="es" aria-current="page">ES</a></div><button type="button" id="tema" aria-label="Cambiar tema" aria-pressed="false">◐</button><a href="https://github.com/inematds/edit-cc-happywan">GitHub</a>
-</nav></header>
-<main class="wrap" id="topo">
-<div class="hero">
-<div><span>Claude Code + HappyWan</span><h1>Cambia el ritmo sin cortar la mejor parte.</h1><p>Compara el material en bruto con la edición en la misma pantalla. Aprueba los cortes antes de preparar una escena nueva con HappyWan.</p><a class="btn" href="../../bancada/">Probar la edición</a><p>La interfaz del espacio de trabajo está en portugués.</p></div>
-<img src="../assets/banner-es.jpg" alt="Lente y línea de tiempo con tres tomas de una lámpara azul" width="1400" height="788" fetchpriority="high">
-</div>
-<section id="resumo"><h2>Qué es</h2><p class="narrow">Un kit de edición de video con Claude Code y HappyWan. En un espacio de trabajo que funciona en el navegador, puedes aprobar cortes, ver gráficos superpuestos y comparar la edición con el original. El kit incluye instrucciones para pedirle a Claude Code un plan de edición y preparar escenas opcionales para HappyWan.</p>
-<img class="grade" src="../assets/banner-grade-es.jpg" alt="Etapas de la edición en una línea de tiempo" loading="lazy" width="1400" height="560">
-</section>
-<section><h2>Del material en bruto a la vista previa</h2><ol class="steps"><li><h3>Planifica los cortes</h3><p>Pídele a Claude Code que sugiera cortes con el inicio, el fin y el motivo de cada cambio.</p></li><li><h3>Mira qué cambia</h3><p>Alterna entre el original y la edición. Conserva el momento que demuestra la idea principal.</p></li><li><h3>Crea la escena que falta</h3><p>Usa HappyWan para planificar otro ángulo, cambiar el fondo o prolongar una toma. Comprueba la continuidad antes de usar el resultado.</p></li></ol></section>
-<section id="demo" class="demo">
-<video controls playsinline preload="none" poster="../assets/luminaria.jpg" aria-label="Demostración"><source src="../../exemplos/luminaria.webm" type="video/webm"><source src="../../exemplos/luminaria.mp4" type="video/mp4"></video>
-<div><h2>Se conserva el momento en que se enciende la luz.</h2><p>En el espacio de trabajo, la demostración empieza con 12 segundos. Dos cortes aprobados reducen la vista previa a 8 segundos. Si aceptas la tercera sugerencia, pierdes el momento en que se enciende la luz. Prueba ambas opciones.</p><ul class="metrics"><li>12 s en el original</li><li>8 s con los cortes aprobados</li></ul><a href="../../bancada/">Probar la edición</a></div>
-</section>
-<section id="comecar"><h2>Tu primer plan</h2><p class="narrow">Elige una grabación corta o empieza con el video de la lámpara. Copia la instrucción e indica a tu IA cuánto dura la grabación y qué se ve en ella.</p>
-<blockquote>Propón cortes con inicio, fin y motivo para acortar mi video. Distingue las pausas de las ideas importantes. Sugiere texto en pantalla solo donde ayude a entender lo que se ve. Marca los cortes como pendientes para que pueda decidir en el espacio de trabajo.</blockquote><button class="btn" type="button" id="copiar">Copiar instrucción</button><span id="status" role="status" data-ok="Instrucción copiada." data-error="Selecciona la instrucción y copia el texto."></span>
-</section>
+
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🎬 Claude Code + HappyWan</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#exemplo">El ejemplo</a><a href="#importantes">Dudas</a><a href="#comecar">En la práctica</a><a href="#video">Video</a><a href="#prova">Resultados</a>
+  </nav>
+  <span class="lang" aria-label="Idioma">
+    <a href="../">PT</a>
+    <a href="../en/">EN</a>
+    <a class="on" href="./" aria-current="true">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== ENCABEZADO ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="nm">HappyWan</span> <span class="esp">+ Claude Code: la edición que tú apruebas</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">Quieres un video corto.</span> <span class="l">Puedes cortar lo mejor.</span> <span class="l"><em>Míralo antes en la mesa.</em></span></span>
+    </h1>
+    <p class="lead">Grabas, el video queda largo y, por las prisas al editar, se pierde justo el momento que demuestra lo que estás mostrando. Aquí Claude Code sugiere cada corte y explica por qué. Tú los apruebas uno por uno en una mesa de edición en el navegador, donde ves el original y la versión editada en la misma pantalla.</p>
+  </div>
+  <figure class="f2"><img src="../assets/banner-es.jpg" alt="Edita con HappyWan: lente de cámara sobre una línea de tiempo con tres tomas de una lámpara azul" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="#comecar">Copiar la solicitud y empezar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="../../bancada/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Probar la mesa de edición (en portugués)</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis. La mesa de edición se abre en el navegador sin instalar nada.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>La IA sugiere cortes y tú decides cuáles se aplican.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>En el ejemplo, 12 segundos se reducen a 8 y se conserva el momento en que se enciende la luz.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="../assets/hero.jpg" alt="Una computadora portátil muestra la lámpara azul apagada y encendida, una al lado de la otra, sobre una línea de tiempo con dos tramos que se cortan y uno que se conserva" width="1100" height="618"></figure>
+</div></header>
+
+<main>
+
+<!-- ========== EN UNA FRASE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">En una frase</p>
+  <p class="frase"><strong>Quieres acortar tu video sin perder el momento que demuestra lo que estás mostrando.</strong> Este kit gratuito trae tres cosas:</p>
+  <ul class="tres-j">
+    <li><b>la mesa de edición</b> (en portugués): abre el video en el navegador, te deja activar y desactivar cada corte y muestra el original y la versión editada en la misma pantalla, con su duración;</li>
+    <li><b>la solicitud para Claude Code</b>: la IA propone cortes con inicio, fin y motivo, y los deja pendientes de tu aprobación;</li>
+    <li><b>las instrucciones de escena para HappyWan</b> (opcional): para crear la toma que faltó, como otro ángulo, otro fondo o la continuación de una escena.</li>
+  </ul>
+  <p class="mut">La mesa de edición muestra la vista previa y guarda tus decisiones. El montaje final lo haces en tu editor de video.</p>
+
+  <h2 style="margin-top:44px">Qué son Claude Code y HappyWan</h2>
+  <p class="sub"><strong>Claude Code</strong> es la IA de Anthropic que trabaja en tu computadora. Lee archivos, escribe y ejecuta programas, siempre con tu permiso. Aquí lee lo que sucede en cada segundo del video y sugiere qué puedes quitar. <strong>HappyWan</strong> es un generador de video con IA que crea escenas a partir de una descripción. En el kit es opcional y sirve para crear una toma que te faltó grabar.</p>
+  <p class="analogia"><b>Como en la vida diaria:</b> quien revisa un libro tacha con lápiz lo que podría quitarse, pero la decisión es de quien lo escribió. Claude Code hace de lápiz y la mesa de edición es la página donde ves el texto con y sin el tachón.</p>
+</div></div></section>
+
+<!-- ========== PARA QUIÉN ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Para quién</p>
+  <h2>Es para ti si…</h2>
+  <div class="publicos">
+    <article class="pub"><img class="quem-img" src="../assets/quem-criador.jpg" alt="Una creadora de contenido señala un tramo de la línea de tiempo del video en su computadora portátil" loading="lazy" width="760" height="506">
+      <h3>Grabas videos cortos para redes sociales</h3>
+      <p>La grabación queda con pausas, rodeos y repeticiones. Quieres darle más ritmo sin cortar la frase que hace que quien te ve se quede hasta el final.</p>
+      <p class="usa">Usa <b>la solicitud de cortes</b> y <b>la mesa de edición</b></p></article>
+    <article class="pub"><img class="quem-img" src="../assets/quem-produto.jpg" alt="El dueño de una tienda graba una demostración en la que se enciende una lámpara azul sobre el mostrador" loading="lazy" width="760" height="506">
+      <h3>Muestras un producto en funcionamiento</h3>
+      <p>En la demostración hay un segundo que vende: la luz se enciende, la pieza encaja, el resultado aparece. Ese segundo tiene que quedar en la edición.</p>
+      <p class="usa">Usa <b>la mesa de edición</b> para comparar el original con la versión editada</p></article>
+    <article class="pub"><img class="quem-img" src="../assets/quem-cena.jpg" alt="Un editor compara en el monitor dos tomas de la misma luz azul, una al lado de la otra" loading="lazy" width="760" height="506">
+      <h3>Necesitas una toma que no grabaste</h3>
+      <p>Faltó otro ángulo, el fondo no quedó bien o la escena terminó demasiado pronto. Quieres pedirle esa toma a una IA de video y que combine con el resto.</p>
+      <p class="usa">Usa <b>las instrucciones de escena para HappyWan</b></p></article>
+  </div>
+</div></section>
+
+<!-- ========== CÓMO FUNCIONA ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo topo-sec"><img src="../assets/banner-grade-es.jpg" alt="Del video original a la vista previa: graba, planea, compara, conserva, complementa y revisa" loading="lazy" width="1400" height="560"></figure>
+  <hr class="risco">
+  <p class="kicker">Cómo funciona</p>
+  <h2>Del video original a la vista previa en 4 pasos</h2>
+  <p class="sub">La IA sugiere, la mesa de edición te muestra el resultado y tú decides. El montaje final lo haces en el editor que ya usas.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>Cuéntale a la IA qué hay en el video</h3></header>
+      <div class="quem"><span class="tag">Tú</span><p>Indica cuánto dura el video y qué se dice en cada momento, o describe lo que pasa en cada parte (por ejemplo, "del segundo 7 al 9 se enciende la luz").</p></div>
+      <p class="porque"><span>Por qué</span>La IA necesita saber qué pasa en cada segundo para sugerir cortes, porque no ve el video como tú.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>Claude Code propone los cortes</h3></header>
+      <div class="quem"><span class="tag ia">La IA</span><p>Sugiere quitar solo pausas, repeticiones y tomas descartadas. Cada corte indica dónde empieza, dónde termina, qué ganas y qué podrías perder. Todos quedan marcados como pendientes.</p></div>
+      <p class="porque"><span>Por qué</span>La solicitud pide conservar las cifras, las negaciones y el momento que demuestra lo que promete el video. Tú decides qué se corta.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>Compara las versiones en la mesa de edición</h3></header>
+      <div class="quem"><span class="tag prog">El programa</span><p>La mesa de edición abre el video y el plan, aplica solo los cortes que aprobaste y muestra los textos en pantalla en el momento indicado. El contador muestra la nueva duración.</p></div>
+      <div class="quem"><span class="tag">Tú</span><p>Activa y desactiva la vista previa editada y cada corte, y mira las dos versiones.</p></div>
+      <p class="porque"><span>Por qué</span>Puedes ver qué se perdería antes de aplicar el corte.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">4</span><h3>Lleva el plan a tu editor</h3></header>
+      <div class="quem"><span class="tag">Tú</span><p>Descarga el plan con tus decisiones. Los tiempos están en segundos del video original para que puedas repetir los cortes en el editor que ya usas.</p></div>
+      <p class="porque"><span>Por qué</span>La mesa de edición muestra la vista previa. El montaje final lo haces en tu editor.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== EL EJEMPLO Y LAS ESCENAS ========== -->
+<section id="exemplo"><div class="wrap">
+  <p class="kicker">El ejemplo</p>
+  <h2>Tres cortes sugeridos. Uno quitaba la mejor parte.</h2>
+  <p class="sub">El kit incluye un video de ejemplo de 12 segundos que muestra una lámpara azul, y un plan con tres sugerencias de corte. Mira y compara.</p>
+  <div class="jeitos-l">
+
+    <article class="jeito-l">
+      <div class="demo">
+        <video controls playsinline preload="none" poster="../assets/luminaria.jpg" aria-label="Demostración: el video de 12 segundos de la lámpara azul"><source src="../../exemplos/luminaria.webm" type="video/webm"><source src="../../exemplos/luminaria.mp4" type="video/mp4"></video>
+        <p class="lbl">Los 12 segundos del original</p>
+        <div class="linha" aria-label="Línea de tiempo: de 0 a 2 s se corta, de 2 a 4 s se queda, de 4 a 6 s se corta, de 6 a 7 s se queda, de 7 a 9 s se queda (corte rechazado), de 9 a 12 s se queda">
+          <span class="sai" style="left:0;width:16.67%">se corta</span><span class="fica" style="left:16.67%;width:16.66%">se queda</span><span class="sai" style="left:33.33%;width:16.67%">se corta</span><span class="fica" style="left:50%;width:8.33%"></span><span class="recusa" style="left:58.33%;width:16.67%">la luz</span><span class="fica" style="left:75%;width:25%">se queda</span>
+        </div>
+      </div>
+      <div class="jl-txt">
+        <p class="num">La demostración</p>
+        <h3>La escena en la que se enciende la luz se queda</h3>
+        <p class="bom">Con dos cortes aprobados, el video pasa de 12 a 8 segundos.</p>
+        <p>El primero quita la pausa antes de mostrar el producto (0 a 2 s). El segundo quita una vuelta repetida de la lámpara (4 a 6 s). El tercero (7 a 9 s) también acortaría el video, pero quitaría el momento en que se enciende la luz. Por eso se rechazó.</p>
+        <p class="analogia"><b>Pruébalo tú mismo:</b> en la <a href="../../bancada/">mesa de edición (en portugués)</a>, activa el tercer corte y verás que la luz ya no se enciende. Desactívalo antes de descargar el plan.</p>
+        <ul class="chips"><li>12 s en el original</li><li>8 s con 2 cortes</li><li>1 corte rechazado</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="bloco">
+        <p class="lbl" style="font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:10px">Cuando falta una toma <span class="exemplo">opcional</span></p>
+        <ul class="lista sim">
+          <li><div><strong>Otro ángulo</strong><span>desde dónde graba la cámara al inicio y al final, y qué debe mantenerse igual.</span></div></li>
+          <li><div><strong>Cambio de fondo</strong><span>qué cambia y qué se conserva, como el contorno, la sombra o el enfoque.</span></div></li>
+          <li><div><strong>Continuación</strong><span>la escena sigue desde donde quedó, usando el último fotograma como punto de partida.</span></div></li>
+          <li><div><strong>Plano secuencia</strong><span>una toma continua, sin cortes de cámara.</span></div></li>
+        </ul>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Las escenas con HappyWan</p>
+        <h3>La toma que faltó, sin romper la continuidad</h3>
+        <p class="bom">El kit trae instrucciones listas para pedirle una escena nueva a HappyWan.</p>
+        <p>Cada instrucción indica qué agregar y qué debe quedar igual: el color, la forma y el tamaño del objeto, el lado donde está y el ángulo de la luz. Así la escena nueva encaja entre las que grabaste. Haz primero una prueba corta y revisa el primer y el último fotograma.</p>
+        <p class="analogia"><b>Como en la vida diaria:</b> en el cine, quien se encarga de la continuidad anota la posición de cada objeto para que la escena grabada al día siguiente se vea igual. Aquí, una "tarjeta de estilo" registra el fotograma inicial, el final y la luz.</p>
+        <ul class="chips"><li>mismo color y forma</li><li>prueba corta primero</li><li>primer y último fotograma revisados</li></ul>
+      </div>
+    </article>
+  </div>
+
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th></th><th>Corte 1</th><th>Corte 2</th><th>Corte 3</th></tr></thead>
+    <tbody>
+      <tr><th>Tramo</th><td>0 a 2 s</td><td>4 a 6 s</td><td>7 a 9 s</td></tr>
+      <tr><th>Motivo</th><td>pausa antes de mostrar el producto</td><td>vuelta repetida de la lámpara</td><td>acortaría el video y quitaría el momento en que se enciende la luz</td></tr>
+      <tr><th>Decisión</th><td>aprobado</td><td>aprobado</td><td>rechazado</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<!-- ========== PREGUNTAS IMPORTANTES ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Preguntas importantes</p>
+  <h2>Dos preguntas antes de confiar</h2>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>1</span>¿La IA puede cortar la parte más importante?</h3>
+  <p class="sub">Sí, si aceptas todo lo que sugiere. En el ejemplo, la tercera sugerencia acortaba el video y quitaba justo el momento en que se encendía la luz. Por eso, con este kit, tú decides qué se corta.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Lo que hace la IA</h3>
+      <ul class="lista sim">
+        <li><div><strong>Sugiere quitar pausas, repeticiones y tomas descartadas</strong><span>con el tramo exacto y el motivo.</span></div></li>
+        <li><div><strong>Te dice qué ganas y qué podrías perder</strong><span>con cada sugerencia.</span></div></li>
+        <li><div><strong>Marca todo como pendiente</strong><span>para que puedas revisar cada corte.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>Lo que tú decides</h3>
+      <ul class="lista sim">
+        <li><div><strong>Aprobar o rechazar cada corte</strong><span>uno por uno, en la mesa de edición.</span></div></li>
+        <li><div><strong>Ver las dos versiones</strong><span>el original y la versión editada, en la misma pantalla.</span></div></li>
+        <li><div><strong>Guardar tu decisión</strong><span>el plan que descargas guarda los cortes que aprobaste.</span></div></li>
+      </ul>
+    </div>
+  </div>
+  <p class="analogia"><b>Como en la vida diaria:</b> el corrector del celular te sugiere una palabra y tú decides si la usas antes de enviar el mensaje. Si alguna vez enviaste un mensaje con la palabra equivocada, sabes por qué vale la pena revisar primero.</p>
+  </div>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>2</span>¿La escena hecha con IA va a combinar con mi grabación?</h3>
+  <p class="sub">Puede tomar más de un intento. Las instrucciones del kit indican qué debe quedar igual. Haz una prueba corta antes de generar la escena completa.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Lo que pide la instrucción</h3>
+      <ul class="lista sim">
+        <li><div><strong>Mismo color, forma y tamaño del objeto</strong><span>la lámpara azul se ve igual.</span></div></li>
+        <li><div><strong>Mismo lado y mismo ángulo de la luz</strong><span>para que encaje con la toma siguiente.</span></div></li>
+        <li><div><strong>Una escena sin texto, personas ni diálogos</strong><span>el texto se agrega después, al editar.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>Lo que revisas tú</h3>
+      <ul class="lista sim">
+        <li><div><strong>El primer y el último fotograma</strong><span>antes de pedir una escena más larga.</span></div></li>
+        <li><div><strong>La luz, el objeto, el movimiento y el audio</strong><span>al compararlos con la toma anterior y la siguiente.</span></div></li>
+        <li><div><strong>Si hace falta una escena nueva</strong><span>a veces basta con un texto en pantalla.</span></div></li>
+      </ul>
+    </div>
+  </div>
+  <p class="analogia"><b>Como en la vida diaria:</b> quien repara una pared lleva una muestra de pintura a la tienda para encontrar el mismo color. Probar una escena corta es como llevar esa muestra antes de pintar toda la pared.</p>
+  </div>
+</div></section>
+
+<!-- ========== ANTES DE EMPEZAR ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Antes de empezar</p>
+  <h2>Qué necesitas y hasta dónde llega el kit</h2>
+  <p class="sub"><strong>¿Solo quieres ver cómo funciona?</strong> Abre la <a href="../../bancada/">mesa de edición (en portugués)</a> en el navegador, con el video de ejemplo, también en portugués.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Qué necesitas</h3>
+      <ul class="lista sim">
+        <li><div><strong>Un navegador.</strong><span>La mesa de edición funciona ahí. El video que abras se queda en tu navegador.</span></div></li>
+        <li><div><strong>Claude Code para el plan de cortes.</strong><span>Funciona con tu suscripción a Claude. También puedes usar otra IA que siga la solicitud.</span></div></li>
+        <li><div><strong>Tu editor de video.</strong><span>Ahí haces la versión final con los cortes aprobados.</span></div></li>
+        <li><div><strong>HappyWan, solo si quieres una escena nueva.</strong><span>Es un servicio aparte, con su propia cuenta y sus propias reglas.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>Qué revisas y terminas tú</h3>
+      <ul class="lista">
+        <li><div><strong>El montaje del video final.</strong><span>La mesa de edición muestra la vista previa y guarda el plan. Tú haces el montaje en tu editor.</span></div></li>
+        <li><div><strong>Qué cortes sirven.</strong><span>La IA los sugiere y tú decides cuáles aplicar.</span></div></li>
+        <li><div><strong>La calidad de cada escena nueva.</strong><span>Revisa la escena hecha con IA antes de incorporarla.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== EN LA PRÁCTICA ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">En la práctica</p>
+  <h2>Para empezar, pega esta solicitud en tu IA</h2>
+  <ol class="tres">
+    <li><p>Abre <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> en una carpeta tuya.</p></li>
+    <li><p>Pega la solicitud. La IA lee el kit y te explica en palabras simples qué puedes hacer con él y qué pasos quedan a tu cargo.</p></li>
+    <li><p>Dale permiso para seguir. Después cuéntale qué pasa en tu video, recibe las sugerencias de corte y decide cuáles aprobar en la mesa de edición.</p></li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>El texto es para la IA. Solo tienes que copiarlo.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar la solicitud</span></button>
+    </div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/edit-cc-happywan (el README, las instrucciones de edición y el plan de ejemplo). Explícame en español y con palabras simples qué hace la mesa de edición y qué pasos quedan a mi cargo. No instales ni cambies nada hasta que te dé permiso. Cuando te dé permiso, abre la mesa de edición con el video de ejemplo y muéstrame la diferencia entre la versión de 12 segundos y la de 8. Después te contaré qué pasa en mi video (cuánto dura y qué se dice en cada momento, o qué se ve en cada parte). Propón cortes con inicio, fin y motivo. Sugiere quitar solo pausas, repeticiones y tomas descartadas, y deja todos los cortes pendientes para que yo decida. Conserva las cifras, las negaciones y el momento que demuestra lo que estoy mostrando. Entrégame un plan con el mismo formato del ejemplo para que pueda abrirlo en la mesa de edición y aprobar los cortes uno por uno.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3">
+    <div class="bloco"><h3>¿Solo quieres probar sin instalar nada?</h3><p class="mut">Abre la <a href="../../bancada/">mesa de edición en el navegador (en portugués)</a>. El video de ejemplo en portugués ya viene cargado. También puedes abrir un video tuyo y un plan.</p></div>
+    <div class="bloco"><h3>¿Dónde lo descargas?</h3><p class="mut">El kit es una página que funciona en el navegador, sin instalador. Está en el repositorio <a href="https://github.com/inematds/edit-cc-happywan" target="_blank" rel="noopener">github.com/inematds/edit-cc-happywan</a>.</p></div>
+    <div class="bloco"><h3>¿Buscas los detalles técnicos?</h3><p class="mut">Los comandos, el formato del plan y la lista de archivos están en el <a href="https://github.com/inematds/edit-cc-happywan/blob/main/README.es.md#instalación-técnica" target="_blank" rel="noopener">README</a>. Para armar el kit desde cero, consulta el <a href="https://github.com/inematds/edit-cc-happywan/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">manual de implementación</a>.</p></div>
+  </div>
+</div></div></section>
+
+<!-- ========== VIDEO ========== -->
+<section id="video"><div class="wrap">
+  <p class="kicker">Video</p>
+  <h2>¿Prefieres verlo? El kit en video</h2>
+  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+  <div class="aguarda"><p><b>El video explicativo está en producción.</b>Mientras tanto, mira la demostración de la lámpara en la sección <a href="#exemplo">El ejemplo</a>.</p></div>
+</div></section>
+
+<!-- ========== RESULTADOS ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">Resultados</p>
+  <h2>Lo que muestra el ejemplo del kit</h2>
+  <div class="numeros">
+    <div class="numero"><b>12 s</b><span>es lo que dura el video original de la lámpara.</span></div>
+    <div class="numero"><b>8 s</b><span>con los dos cortes aprobados, que quitan la pausa del inicio y la vuelta repetida.</span></div>
+    <div class="numero"><b>3</b><span>cortes sugeridos en el plan de ejemplo, de los cuales se rechazó uno.</span></div>
+    <div class="numero"><b>7 a 9 s</b><span>es el tramo en el que se enciende la luz. Ese corte se rechazó.</span></div>
+  </div>
+  <p class="sub" style="font-size:.93rem">Los datos salen del plan de ejemplo y del video de la lámpara, que están en la carpeta de <a href="https://github.com/inematds/edit-cc-happywan/tree/main/exemplos" target="_blank" rel="noopener">ejemplos</a> del kit.</p>
+</div></section>
+
+<!-- ========== PREGUNTAS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Preguntas</p>
+  <h2>Preguntas antes de empezar</h2>
+  <div class="faq">
+    <details><summary>¿Necesito saber programar?</summary><p>No. Para ver cómo funciona, abre la <a href="../../bancada/">mesa de edición (en portugués)</a>. Para trabajar con tu video, pega la solicitud de arriba en Claude Code. Él hace la parte técnica con tu permiso.</p></details>
+    <details><summary>¿Cuesta algo?</summary><p>El kit es gratuito y abierto. Claude Code funciona con tu suscripción a Claude. Si quieres usar HappyWan, es un servicio aparte con sus propias reglas.</p></details>
+    <details><summary>¿Mi video se envía a algún lugar?</summary><p>El video y el plan que abres en la mesa de edición se quedan en tu navegador. El botón de descarga guarda el plan en tu computadora.</p></details>
+    <details><summary>¿La mesa de edición arma el video final?</summary><p>No. Te muestra la vista previa con los cortes aprobados y los textos en pantalla, y te permite descargar el plan. Tú repites los cortes en tu editor de video.</p></details>
+    <details><summary>¿Necesito HappyWan?</summary><p>No. Solo lo usas si te falta una toma. Para sugerir cortes y comparar las versiones, basta con Claude Code y la mesa de edición.</p></details>
+    <details><summary>¿En qué idioma está la mesa de edición?</summary><p>La mesa de edición y los textos del plan de ejemplo están en portugués. El video de la lámpara no tiene voz.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== CIERRE ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>¿Alguna vez acortaste un video y perdiste justo la mejor parte?</h2>
+  <p>El kit Claude Code + HappyWan es gratis en <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, directo en internet.</p>
+  <div class="cta"><a class="btn" href="#comecar">Copiar la solicitud y empezar</a></div>
+  <p class="tresv"><a href="https://github.com/inematds/edit-cc-happywan/blob/main/PROMPTS.md" target="_blank" rel="noopener">Instrucciones de edición (en portugués)</a><a href="https://github.com/inematds/edit-cc-happywan/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">Armar el kit desde cero (manual)</a><a href="https://github.com/inematds/edit-cc-happywan" target="_blank" rel="noopener">El kit en GitHub</a></p>
+</div></section>
+
 </main>
-<footer><div class="wrap links"><a href="https://inema.club">INEMA.CLUB</a><a href="https://github.com/inematds/edit-cc-happywan">GitHub</a><a href="https://github.com/inematds/edit-cc-happywan/blob/main/PLAYBOOK.es.md">Manual de implementación</a></div></footer>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Claude Code + HappyWan · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/edit-cc-happywan" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+
 <script>
-const theme=document.querySelector('#tema');
-const toggle=on=>{document.body.classList.toggle('light',on);theme.setAttribute('aria-pressed',String(on));};
-try{toggle(localStorage.getItem('edit-cc-tema')==='light')}catch{}
-theme.addEventListener('click',()=>{const on=!document.body.classList.contains('light');toggle(on);try{localStorage.setItem('edit-cc-tema',on?'light':'dark')}catch{}});
-document.querySelector('#copiar').addEventListener('click',async()=>{const text=document.querySelector('blockquote');const status=document.querySelector('#status');try{await navigator.clipboard.writeText(text.textContent);status.textContent=status.dataset.ok}catch{const range=document.createRange();range.selectNodeContents(text);window.getSelection().removeAllRanges();window.getSelection().addRange(range);status.textContent=status.dataset.error}});
+/* Interface strings */
+var T={temaClaro:'Tema claro',temaEscuro:'Tema oscuro',copiado:'Copiado',avisoCopiado:'Solicitud copiada.',selecione:'Selecciona el texto y cópialo'};
+(function(){
+  var K='edit-cc-happywan-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
 </script>
-</body></html>
+</body>
+</html>
