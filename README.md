@@ -25,6 +25,24 @@ A bancada mostra a prévia e guarda as suas decisões. A montagem final continua
 3. Importe um plano para seu próprio vídeo. Confira cada mudança.
 4. Escolha onde basta um gráfico e onde vale criar ou estender um plano visual no HappyWan.
 
+## O que vem no kit
+
+Este kit serve para encurtar o seu vídeo sem perder o momento que prova o que você mostra: a IA sugere os cortes, você compara as versões e decide o que sai. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Bancada de edição](bancada/index.html)**: mostra no navegador o vídeo original ou a prévia editada, liga e desliga cada corte e calcula a nova duração.
+- **[Conferência do plano](bancada/plano.mjs)**: recusa plano com corte fora do vídeo, sem motivo ou com cortes aprovados que se sobrepõem, e avisa na tela.
+- **[Pedido de cortes para o Claude Code](PROMPTS.md)**: pede à IA cortes com início, fim e motivo, a partir da transcrição com tempos, todos à espera da sua aprovação.
+- **[Instruções de cena para o HappyWan](PROMPTS.md)**: descreve a cena que faltou: outro ângulo, troca de fundo, continuação ou uma tomada longa sem cortes. É opcional.
+
+**O que vem junto**
+
+- **[Vídeo de exemplo](exemplos/luminaria.mp4)**: traz a animação de uma luminária, com 12 segundos, para você testar os cortes antes de usar o seu vídeo.
+- **[Plano de cortes de exemplo](exemplos/plano.json)**: serve de molde para a IA: traz dois cortes aprovados, um recusado e três textos curtos que aparecem na tela.
+- **[Playbook de implementação](PLAYBOOK.md)**: ensina a montar a bancada desde a pasta vazia, explica o formato do plano e lista o que conferir no fim.
+- **[Gerador do vídeo de exemplo](ferramentas/demo.py)**: recria a animação da luminária no seu computador; precisa de Python, Pillow (imagens) e ffmpeg (vídeo).
+
 ## Instalação técnica
 
 Clone este repositório e, na raiz, inicie um servidor estático com Python 3.

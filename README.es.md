@@ -25,6 +25,24 @@ La mesa de edición muestra la vista previa y guarda tus decisiones. El montaje 
 3. Importa un plan para tu propio video. Comprueba cada cambio.
 4. Decide dónde basta con un gráfico y dónde vale la pena crear o prolongar un plano en HappyWan.
 
+## Qué incluye el kit
+
+Este kit te ayuda a acortar tu video sin perder el momento que demuestra lo que estás mostrando: la IA sugiere los cortes, tú comparas las versiones y decides qué quitar. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Mesa de edición](bancada/index.html)**: muestra en el navegador el video original o la vista previa editada, te deja activar y desactivar cada corte y calcula la nueva duración.
+- **[Validación del plan](bancada/plano.mjs)**: rechaza el plan si un corte queda fuera de los límites del video, si le falta el motivo o si dos cortes aprobados se superponen, y te avisa en pantalla.
+- **[Solicitud de cortes para Claude Code (en portugués)](PROMPTS.md)**: le pide a la IA que proponga cortes con inicio, fin y motivo a partir de la transcripción con marcas de tiempo. Todos quedan pendientes de tu aprobación.
+- **[Instrucciones de escena para HappyWan (en portugués)](PROMPTS.md)**: describen la toma que faltó, como otro ángulo, un cambio de fondo, la continuación de una escena o una toma larga sin cortes. Son opcionales.
+
+**Qué más incluye el kit**
+
+- **[Video de ejemplo](exemplos/luminaria.mp4)**: incluye una animación de 12 segundos de una lámpara para que pruebes los cortes antes de usar tu propio video.
+- **[Plan de cortes de ejemplo](exemplos/plano.json)**: sirve de modelo para la IA e incluye dos cortes aprobados, uno rechazado y tres textos breves que aparecen en pantalla.
+- **[Guía de implementación](PLAYBOOK.es.md)**: te enseña a montar la mesa de edición desde una carpeta vacía, explica el formato del plan y enumera lo que debes revisar al final.
+- **[Generador del video de ejemplo](ferramentas/demo.py)**: recrea la animación de la lámpara en tu computadora. Requiere Python, Pillow para las imágenes y ffmpeg para el video.
+
 ## Instalación técnica
 
 Clona este repositorio e inicia un servidor estático con Python 3 desde la raíz del repositorio.

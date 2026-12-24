@@ -25,6 +25,24 @@ The workbench shows the preview and keeps your decisions. The final edit still h
 3. Import a plan for your own video. Check each change.
 4. Decide where a graphic overlay is enough and where it’s worth creating or extending a shot in HappyWan.
 
+## What’s in the kit
+
+This kit helps you shorten your video without losing the moment that shows your point. The AI suggests cuts, and you compare the versions and decide what to cut. Here’s what you get:
+
+**The main pieces**
+
+- **[Editing workbench](bancada/index.html)**: shows the original video or the edited preview in your browser, lets you turn each cut on or off, and calculates the new length.
+- **[Cut plan validation](bancada/plano.mjs)**: rejects plans with cuts outside the video's duration, cuts without a reason, or overlapping approved cuts and displays an error on screen.
+- **[Claude Code prompt (in Portuguese)](PROMPTS.md)**: asks the AI to use a transcript with timestamps to suggest cuts with start and end times and a reason for each, all waiting for your approval.
+- **[HappyWan scene instructions (in Portuguese)](PROMPTS.md)**: help you describe a missing shot, such as a different angle, a different background, a continuation of a scene, or one long, uninterrupted take. This is optional.
+
+**What else is included**
+
+- **[Sample video](exemplos/luminaria.mp4)**: includes a 12-second animation of a lamp so you can test the cuts before using your own video.
+- **[Sample cut plan](exemplos/plano.json)**: gives the AI a template with two approved cuts, one rejected cut, and three short pieces of on-screen text.
+- **[Implementation playbook](PLAYBOOK.en.md)**: shows you how to build the workbench starting with an empty folder, explains the cut plan format, and lists what to check when you finish.
+- **[Sample video generator](ferramentas/demo.py)**: recreates the lamp animation on your computer using Python, Pillow for images, and ffmpeg for video.
+
 ## Technical setup
 
 Clone this repository and start a static server with Python 3 from the repository root.
