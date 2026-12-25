@@ -25,6 +25,14 @@ La mesa de edición muestra la vista previa y guarda tus decisiones. El montaje 
 3. Importa un plan para tu propio video. Comprueba cada cambio.
 4. Decide dónde basta con un gráfico y dónde vale la pena crear o prolongar un plano en HappyWan.
 
+## Cuánto cuesta
+
+La guía, el kit y la mesa de edición son gratuitos. Para que la IA sugiera los cortes, usas tu suscripción a Claude, y la solicitud consume el límite de tu plan. HappyWan es opcional, un servicio aparte que puede cobrar: revisa el precio en el sitio oficial.
+
+- **🧠 IA:** Claude Code lee la transcripción con tiempos y sugiere los cortes, con su motivo. También puede escribir las instrucciones de escena. Esto consume el límite de tu plan.
+- **⚙️ Programa, sin IA:** La mesa de edición funciona en el navegador: abre el video, revisa el plan, muestra la vista previa con los cortes y descarga el plan. No consume IA.
+- **🔌 Servicio externo:** La mesa de edición no llama a ninguna API de IA. HappyWan solo entra si quieres crear una escena nueva. Es un servicio aparte y puede cobrar por uso.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a acortar tu video sin perder el momento que demuestra lo que estás mostrando: la IA sugiere los cortes, tú comparas las versiones y decides qué quitar. Para eso, recibes lo siguiente:

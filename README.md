@@ -25,6 +25,14 @@ A bancada mostra a prévia e guarda as suas decisões. A montagem final continua
 3. Importe um plano para seu próprio vídeo. Confira cada mudança.
 4. Escolha onde basta um gráfico e onde vale criar ou estender um plano visual no HappyWan.
 
+## Quanto custa
+
+O guia, o kit e a bancada são gratuitos. Para a IA sugerir os cortes, você usa a sua assinatura do Claude, e o pedido gasta o limite do plano. O HappyWan é opcional, um serviço à parte que pode cobrar: confira o preço no site oficial.
+
+- **🧠 IA:** O Claude Code lê a transcrição com tempos e sugere os cortes, com motivo. Também pode escrever a instrução de cena. Isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** A bancada roda no navegador: abre o vídeo, confere o plano, mostra a prévia com os cortes e baixa o plano. Não gasta IA.
+- **🔌 Serviço externo:** A bancada não chama nenhuma API de IA. O HappyWan só entra se você quiser criar uma cena nova. É um serviço à parte e pode cobrar por uso.
+
 ## O que vem no kit
 
 Este kit serve para encurtar o seu vídeo sem perder o momento que prova o que você mostra: a IA sugere os cortes, você compara as versões e decide o que sai. Para isso, você recebe:

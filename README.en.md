@@ -25,6 +25,14 @@ The workbench shows the preview and keeps your decisions. The final edit still h
 3. Import a plan for your own video. Check each change.
 4. Decide where a graphic overlay is enough and where it’s worth creating or extending a shot in HappyWan.
 
+## How much it costs
+
+The guide, the kit, and the workbench are free. To have the AI suggest cuts, you use your Claude subscription, and the request counts against your plan's limit. HappyWan is optional, a separate service that may charge: check the price on the official site.
+
+- **🧠 AI:** Claude Code reads the transcript with timestamps and suggests cuts, with a reason for each. It can also write the scene instructions. This counts against your plan's limit.
+- **⚙️ Software, no AI:** The workbench runs in your browser: it opens the video, checks the plan, shows the preview with the cuts, and downloads the plan. It doesn't use any AI.
+- **🔌 External service:** The workbench doesn't call any AI API. HappyWan only comes in if you want to create a new scene. It's a separate service and may charge per use.
+
 ## What’s in the kit
 
 This kit helps you shorten your video without losing the moment that shows your point. The AI suggests cuts, and you compare the versions and decide what to cut. Here’s what you get:
